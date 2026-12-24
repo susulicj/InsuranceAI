@@ -1,0 +1,15 @@
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\bin\Debug\net10.0\InsuranceAI.Application.deps.json
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\bin\Debug\net10.0\InsuranceAI.Application.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\bin\Debug\net10.0\InsuranceAI.Application.pdb
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\bin\Debug\net10.0\InsuranceAI.Domain.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\bin\Debug\net10.0\InsuranceAI.Domain.pdb
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\InsuranceAI.Application.csproj.AssemblyReference.cache
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\InsuranceAI.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\InsuranceAI.Application.AssemblyInfoInputs.cache
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\InsuranceAI.Application.AssemblyInfo.cs
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\InsuranceAI.Application.csproj.CoreCompileInputs.cache
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\Insuranc.B476A51D.Up2Date
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\InsuranceAI.Application.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\refint\InsuranceAI.Application.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\InsuranceAI.Application.pdb
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\ref\InsuranceAI.Application.dll

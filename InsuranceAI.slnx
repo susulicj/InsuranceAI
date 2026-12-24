@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="InsuranceAI.API/InsuranceAI.API.csproj" />
+  <Project Path="InsuranceAI.Application/InsuranceAI.Application.csproj" />
+  <Project Path="InsuranceAI.Domain/InsuranceAI.Domain.csproj" />
+  <Project Path="InsuranceAI.Infrastructure/InsuranceAI.Infrastructure.csproj" />
+</Solution>

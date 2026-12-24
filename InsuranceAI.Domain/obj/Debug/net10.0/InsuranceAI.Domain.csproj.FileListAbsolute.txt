@@ -1,0 +1,12 @@
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\bin\Debug\net10.0\InsuranceAI.Domain.deps.json
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\bin\Debug\net10.0\InsuranceAI.Domain.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\bin\Debug\net10.0\InsuranceAI.Domain.pdb
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\InsuranceAI.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\InsuranceAI.Domain.AssemblyInfoInputs.cache
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\InsuranceAI.Domain.AssemblyInfo.cs
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\InsuranceAI.Domain.csproj.CoreCompileInputs.cache
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\InsuranceAI.Domain.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\refint\InsuranceAI.Domain.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\InsuranceAI.Domain.pdb
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\ref\InsuranceAI.Domain.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\InsuranceAI.Domain.csproj.AssemblyReference.cache

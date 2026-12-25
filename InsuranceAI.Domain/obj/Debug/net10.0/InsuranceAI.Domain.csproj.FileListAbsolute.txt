@@ -10,3 +10,4 @@ C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\ne
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\InsuranceAI.Domain.pdb
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\ref\InsuranceAI.Domain.dll
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\InsuranceAI.Domain.csproj.AssemblyReference.cache
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Domain\obj\Debug\net10.0\InsuranceAI.Domain.sourcelink.json

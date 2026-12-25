@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "K0otn2F47bA=",
+  "dgSpecHash": "M6Kiju6VGy4=",
   "success": true,
   "projectFilePath": "C:\\Project\\faks\\inteligentni sistemi\\InsuranceAI\\InsuranceAI.Application\\InsuranceAI.Application.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\JovanaSusulic\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
     "C:\\Users\\JovanaSusulic\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\10.0.1\\microsoft.aspnetcore.cryptography.internal.10.0.1.nupkg.sha512",
     "C:\\Users\\JovanaSusulic\\.nuget\\packages\\microsoft.aspnetcore.cryptography.keyderivation\\10.0.1\\microsoft.aspnetcore.cryptography.keyderivation.10.0.1.nupkg.sha512",
     "C:\\Users\\JovanaSusulic\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\10.0.1\\microsoft.extensions.caching.abstractions.10.0.1.nupkg.sha512",

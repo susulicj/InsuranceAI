@@ -1,15 +1,16 @@
 
+using InsuranceAI.Application.Interfaces;
 using InsuranceAI.Domain.Entities;
 using InsuranceAI.Infrastructure.Data;
+using InsuranceAI.Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Http;
+using InsuranceAI.Application.Interfaces;
+using InsuranceAI.Application.Services;
+using InsuranceAI.Infrastructure.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace InsuranceAI.Infrastructure.Extensions;
-using InsuranceAI.Domain.Entities;
-using InsuranceAI.Infrastructure.Data;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.AspNetCore.Http;
 
 public static class DependencyInjection
 {
@@ -52,6 +53,11 @@ public static class DependencyInjection
                 return Task.CompletedTask;
             };
         });
+
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<IPolicyRepository, PolicyRepository>();
+        services.AddScoped<IPolicyService, PolicyService>(); 
+
 
         return services;
     }

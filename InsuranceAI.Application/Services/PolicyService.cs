@@ -28,7 +28,9 @@ public class PolicyService : IPolicyService
         return policy == null ? null : MapToDto(policy);
     }
 
-    public async Task<InsurancePolicyDto> CreateAsync(CreateInsurancePolicyDto dto)
+    public async Task<InsurancePolicyDto> CreateAsync(
+        CreateInsurancePolicyDto dto,
+        Guid userId)
     {
         var policy = new InsurancePolicy
         {
@@ -36,7 +38,7 @@ public class PolicyService : IPolicyService
             FileName = dto.FileName,
             FilePath = dto.FilePath,
             ContentType = dto.ContentType,
-            UserId = dto.UserId
+            UserId = userId
         };
 
         var createdPolicy = await _policyRepository.CreateAsync(policy);

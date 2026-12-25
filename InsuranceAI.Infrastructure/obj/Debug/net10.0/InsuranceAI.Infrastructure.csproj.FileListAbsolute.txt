@@ -63,3 +63,4 @@ C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Infrastructure\bin\
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Infrastructure\bin\Debug\net10.0\BuildHost-netcore\zh-Hant\System.CommandLine.resources.dll
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Infrastructure\bin\Debug\net10.0\InsuranceAI.Infrastructure.runtimeconfig.json
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Infrastructure\obj\Debug\net10.0\InsuranceAI.Infrastructure.genruntimeconfig.cache
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Infrastructure\obj\Debug\net10.0\InsuranceAI.Infrastructure.sourcelink.json

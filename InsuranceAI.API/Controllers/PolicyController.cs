@@ -1,10 +1,13 @@
 
 using InsuranceAI.Application.DTOs.InsurancePolicy;
 using InsuranceAI.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace InsuranceAI.API.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class PolicyController : ControllerBase
@@ -16,17 +19,25 @@ public class PolicyController : ControllerBase
         _policyService = policyService;
     }
 
-    [HttpGet("user/{userId:guid}")]
-    public async Task<IActionResult> GetAll(Guid userId)
+    private Guid GetCurrentUserId()
     {
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return Guid.Parse(userId!);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var userId = GetCurrentUserId();
         var policies = await _policyService.GetAllAsync(userId);
 
         return Ok(policies);
     }
 
-    [HttpGet("{id:guid}/user/{userId:guid}")]
-    public async Task<IActionResult> GetById(Guid id, Guid userId)
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetById(Guid id)
     {
+        var userId = GetCurrentUserId();
         var policy = await _policyService.GetByIdAsync(id, userId);
 
         if (policy == null)
@@ -38,20 +49,21 @@ public class PolicyController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Create(CreateInsurancePolicyDto dto)
     {
-        var policy = await _policyService.CreateAsync(dto);
+        var userId = GetCurrentUserId();
+        var policy = await _policyService.CreateAsync(dto, userId);
 
         return CreatedAtAction(
             nameof(GetById),
-            new { id = policy.Id, userId = policy.UserId },
+            new { id = policy.Id },
             policy);
     }
 
-    [HttpPut("{id:guid}/user/{userId:guid}")]
+    [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(
         Guid id,
-        Guid userId,
         UpdateInsurancePolicyDto dto)
     {
+        var userId = GetCurrentUserId();
         var policy = await _policyService.UpdateAsync(id, userId, dto);
 
         if (policy == null)
@@ -60,9 +72,10 @@ public class PolicyController : ControllerBase
         return Ok(policy);
     }
 
-    [HttpDelete("{id:guid}/user/{userId:guid}")]
-    public async Task<IActionResult> Delete(Guid id, Guid userId)
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> Delete(Guid id)
     {
+        var userId = GetCurrentUserId();
         var deleted = await _policyService.DeleteAsync(id, userId);
 
         if (!deleted)

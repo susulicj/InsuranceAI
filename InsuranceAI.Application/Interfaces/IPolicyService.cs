@@ -9,7 +9,9 @@ public interface IPolicyService
 
     Task<InsurancePolicyDto?> GetByIdAsync(Guid id, Guid userId);
 
-    Task<InsurancePolicyDto> CreateAsync(CreateInsurancePolicyDto dto);
+    Task<InsurancePolicyDto> CreateAsync(
+        CreateInsurancePolicyDto dto,
+        Guid userId);
 
     Task<InsurancePolicyDto?> UpdateAsync(
         Guid id,

@@ -13,3 +13,4 @@ C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Deb
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\refint\InsuranceAI.Application.dll
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\InsuranceAI.Application.pdb
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\ref\InsuranceAI.Application.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.Application\obj\Debug\net10.0\InsuranceAI.Application.sourcelink.json

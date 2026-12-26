@@ -9,15 +9,20 @@ public class DocumentService : IDocumentService
 {
     private readonly IFileStorageService _fileStorageService;
     private readonly IPolicyRepository _policyRepository;
+    private readonly IPdfTextExtractor _pdfTextExtractor;
 
     public DocumentService(
         IFileStorageService fileStorageService,
-        IPolicyRepository policyRepository)
+        IPolicyRepository policyRepository,
+        IPdfTextExtractor pdfTextExtractor)
     {
         _fileStorageService = fileStorageService;
         _policyRepository = policyRepository;
+        _pdfTextExtractor = pdfTextExtractor;
     }
 
+    
+    
     public async Task<InsurancePolicyDto> UploadAsync(
         Stream fileStream,
         string fileName,
@@ -25,22 +30,17 @@ public class DocumentService : IDocumentService
         Guid userId,
         CancellationToken cancellationToken = default)
     {
+     
         var extension = Path.GetExtension(fileName);
 
         if (!string.Equals(extension, ".pdf", StringComparison.OrdinalIgnoreCase))
-        {
             throw new InvalidOperationException("Only PDF files are allowed.");
-        }
-    
+
         if (contentType != "application/pdf")
-        {
             throw new InvalidOperationException("Invalid file content type.");
-        }
-     
+
         if (!fileStream.CanSeek)
-        {
             throw new InvalidOperationException("File stream must support seeking.");
-        }
 
         var originalPosition = fileStream.Position;
         var header = new byte[5];
@@ -66,7 +66,13 @@ public class DocumentService : IDocumentService
 
         try
         {
-          
+       
+            fileStream.Position = 0;
+
+            var pagesText = await _pdfTextExtractor.ExtractTextByPagesAsync(
+                fileStream,
+                cancellationToken);
+
             var policy = new InsurancePolicy
             {
                 Id = Guid.NewGuid(),
@@ -77,17 +83,26 @@ public class DocumentService : IDocumentService
                 UploadedAt = DateTime.UtcNow
             };
 
+            var pages = pagesText
+                .Select((text, index) => new DocumentPage
+                {
+                    Id = Guid.NewGuid(),
+                    InsurancePolicyId = policy.Id,
+                    PageNumber = index + 1,
+                    Text = text
+                })
+                .ToList();
 
-            var createdPolicy = await _policyRepository.CreateAsync(policy);
+            await _policyRepository.CreateWithPagesAsync(policy, pages);
 
             return new InsurancePolicyDto
             {
-                Id = createdPolicy.Id,
-                FileName = createdPolicy.FileName,
-                FilePath = createdPolicy.FilePath,
-                ContentType = createdPolicy.ContentType,
-                UploadedAt = createdPolicy.UploadedAt,
-                UserId = createdPolicy.UserId
+                Id = policy.Id,
+                FileName = policy.FileName,
+                FilePath = policy.FilePath,
+                ContentType = policy.ContentType,
+                UploadedAt = policy.UploadedAt,
+                UserId = policy.UserId
             };
         }
         catch
@@ -96,4 +111,6 @@ public class DocumentService : IDocumentService
             throw;
         }
     }
+
+
 }

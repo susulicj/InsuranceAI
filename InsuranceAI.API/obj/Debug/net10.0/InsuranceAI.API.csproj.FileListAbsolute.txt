@@ -224,3 +224,10 @@ C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\obj\Debug\net10.0\InsuranceAI.API.sourcelink.json
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\FluentValidation.AspNetCore.dll
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\FluentValidation.DependencyInjectionExtensions.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\UglyToad.PdfPig.Core.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\UglyToad.PdfPig.DocumentLayoutAnalysis.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\UglyToad.PdfPig.Fonts.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\UglyToad.PdfPig.Package.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\UglyToad.PdfPig.Tokenization.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\UglyToad.PdfPig.Tokens.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\UglyToad.PdfPig.dll

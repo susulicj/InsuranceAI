@@ -64,4 +64,33 @@ public class PolicyRepository : IPolicyRepository
 
         return true;
     }
+
+    public async Task AddPagesAsync(IEnumerable<DocumentPage> pages)
+    {
+        await _context.DocumentPages.AddRangeAsync(pages);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task<InsurancePolicy> CreateWithPagesAsync(InsurancePolicy policy,IEnumerable<DocumentPage> pages)
+{
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+
+        try
+        {
+            await _context.InsurancePolicies.AddAsync(policy);
+
+            await _context.DocumentPages.AddRangeAsync(pages);
+
+            await _context.SaveChangesAsync();
+
+            await transaction.CommitAsync();
+
+            return policy;
+        }
+        catch
+        {
+            await transaction.RollbackAsync();
+            throw;
+        }
+    }
 }

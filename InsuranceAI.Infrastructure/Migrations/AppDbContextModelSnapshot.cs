@@ -68,6 +68,29 @@ namespace InsuranceAI.Infrastructure.Migrations
                     b.ToTable("DocumentChunks");
                 });
 
+            modelBuilder.Entity("InsuranceAI.Domain.Entities.DocumentPage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("InsurancePolicyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("PageNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InsurancePolicyId");
+
+                    b.ToTable("DocumentPages");
+                });
+
             modelBuilder.Entity("InsuranceAI.Domain.Entities.InsurancePolicy", b =>
                 {
                     b.Property<Guid>("Id")
@@ -356,6 +379,17 @@ namespace InsuranceAI.Infrastructure.Migrations
                     b.Navigation("InsurancePolicy");
                 });
 
+            modelBuilder.Entity("InsuranceAI.Domain.Entities.DocumentPage", b =>
+                {
+                    b.HasOne("InsuranceAI.Domain.Entities.InsurancePolicy", "InsurancePolicy")
+                        .WithMany("Pages")
+                        .HasForeignKey("InsurancePolicyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("InsurancePolicy");
+                });
+
             modelBuilder.Entity("InsuranceAI.Domain.Entities.InsurancePolicy", b =>
                 {
                     b.HasOne("InsuranceAI.Domain.Entities.User", "User")
@@ -437,6 +471,8 @@ namespace InsuranceAI.Infrastructure.Migrations
             modelBuilder.Entity("InsuranceAI.Domain.Entities.InsurancePolicy", b =>
                 {
                     b.Navigation("DocumentChunks");
+
+                    b.Navigation("Pages");
                 });
 
             modelBuilder.Entity("InsuranceAI.Domain.Entities.User", b =>

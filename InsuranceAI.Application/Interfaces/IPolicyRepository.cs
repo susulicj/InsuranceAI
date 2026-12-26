@@ -14,4 +14,8 @@ public interface IPolicyRepository
     Task<InsurancePolicy?> UpdateAsync(InsurancePolicy policy);
 
     Task<bool> DeleteAsync(Guid id, Guid userId);
+
+    Task AddPagesAsync(IEnumerable<DocumentPage> pages);
+
+    Task<InsurancePolicy> CreateWithPagesAsync(InsurancePolicy policy,IEnumerable<DocumentPage> pages);
 }

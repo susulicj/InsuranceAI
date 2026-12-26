@@ -17,6 +17,7 @@ public class AppDbContext
     public DbSet<Conversation> Conversations { get; set; }
     public DbSet<Message> Messages { get; set; }
     public DbSet<DocumentChunk> DocumentChunks { get; set; }
+    public DbSet<DocumentPage> DocumentPages { get; set; }
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

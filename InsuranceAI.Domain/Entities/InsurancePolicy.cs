@@ -18,4 +18,7 @@ public class InsurancePolicy
 
     public ICollection<DocumentChunk> DocumentChunks { get; set; }
         = new List<DocumentChunk>();
+    
+    public ICollection<DocumentPage> Pages { get; set; }
+    = new List<DocumentPage>();
 }

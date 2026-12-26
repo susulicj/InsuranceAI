@@ -9,6 +9,8 @@ using InsuranceAI.Application.Interfaces;
 using InsuranceAI.Application.Services;
 using InsuranceAI.Infrastructure.Repositories;
 using Microsoft.Extensions.DependencyInjection;
+using InsuranceAI.Application.Interfaces;
+using InsuranceAI.Infrastructure.Storage;
 
 namespace InsuranceAI.Infrastructure.Extensions;
 
@@ -57,6 +59,8 @@ public static class DependencyInjection
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IPolicyRepository, PolicyRepository>();
         services.AddScoped<IPolicyService, PolicyService>(); 
+        services.AddScoped<IFileStorageService, LocalFileStorageService>();
+        services.AddScoped<IDocumentService, DocumentService>();
 
 
         return services;

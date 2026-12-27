@@ -3,6 +3,7 @@ using InsuranceAI.Application.Interfaces;
 using InsuranceAI.Domain.Entities;
 using InsuranceAI.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
 namespace InsuranceAI.Infrastructure.Repositories;
 
@@ -92,5 +93,29 @@ public class PolicyRepository : IPolicyRepository
             await transaction.RollbackAsync();
             throw;
         }
+    }
+    public async Task AddChunksAsync(IEnumerable<DocumentChunk> chunks)
+    {
+        await _context.DocumentChunks.AddRangeAsync(chunks);
+        await _context.SaveChangesAsync();
+    }
+    public async Task<IEnumerable<DocumentPage>> GetPagesByPolicyIdAsync(Guid policyId)
+    {
+        return await _context.DocumentPages
+            .Where(p => p.InsurancePolicyId == policyId)
+            .OrderBy(p => p.PageNumber)
+            .ToListAsync();
+    }
+    public async Task<IEnumerable<DocumentChunk>> GetChunksByPolicyIdAsync(Guid policyId)
+    {
+        return await _context.DocumentChunks
+            .Where(c => c.InsurancePolicyId == policyId)
+            .OrderBy(c => c.ChunkIndex)
+            .ToListAsync();
+    }
+    public async Task UpdateChunksAsync(IEnumerable<DocumentChunk> chunks)
+    {
+        _context.DocumentChunks.UpdateRange(chunks);
+        await _context.SaveChangesAsync();
     }
 }

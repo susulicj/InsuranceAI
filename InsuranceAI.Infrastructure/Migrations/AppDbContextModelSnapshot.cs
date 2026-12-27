@@ -58,8 +58,14 @@ namespace InsuranceAI.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Embedding")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid>("InsurancePolicyId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("PageNumber")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 

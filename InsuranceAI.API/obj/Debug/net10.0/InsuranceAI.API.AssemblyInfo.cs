@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("2c7d63d0-8902-456e-aa8a-1aee02c4f853")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("InsuranceAI.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+16d13826d38ecf3a4b9d698d1de4fd847bb5f495")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9653c3decc8308dda0bffa53de884c00e7447c0c")]
 [assembly: System.Reflection.AssemblyProductAttribute("InsuranceAI.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InsuranceAI.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

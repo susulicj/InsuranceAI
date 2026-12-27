@@ -18,4 +18,12 @@ public interface IPolicyRepository
     Task AddPagesAsync(IEnumerable<DocumentPage> pages);
 
     Task<InsurancePolicy> CreateWithPagesAsync(InsurancePolicy policy,IEnumerable<DocumentPage> pages);
+
+    Task AddChunksAsync(IEnumerable<DocumentChunk> chunks);
+
+    Task<IEnumerable<DocumentPage>> GetPagesByPolicyIdAsync(Guid policyId);
+
+    Task<IEnumerable<DocumentChunk>> GetChunksByPolicyIdAsync(Guid policyId);
+
+    Task UpdateChunksAsync(IEnumerable<DocumentChunk> chunks);
 }

@@ -12,7 +12,8 @@ using Microsoft.Extensions.DependencyInjection;
 using InsuranceAI.Application.Interfaces;
 using InsuranceAI.Infrastructure.Storage;
 using InsuranceAI.Infrastructure.Pdf;
-
+using InsuranceAI.Application.Interfaces;
+using InsuranceAI.Infrastructure.AI;
 namespace InsuranceAI.Infrastructure.Extensions;
 
 public static class DependencyInjection
@@ -63,8 +64,10 @@ public static class DependencyInjection
         services.AddScoped<IFileStorageService, LocalFileStorageService>();
         services.AddScoped<IDocumentService, DocumentService>();
         services.AddScoped<IPdfTextExtractor, PdfTextExtractor>();
-
-
+        services.AddScoped<IChunkingService, ChunkingService>();
+        services.AddScoped<IDocumentChunkingService, DocumentChunkingService>();
+        services.AddHttpClient<IEmbeddingService, OllamaEmbeddingService>();        
+        services.AddScoped<IDocumentEmbeddingService, DocumentEmbeddingService>();
         return services;
     }
 }

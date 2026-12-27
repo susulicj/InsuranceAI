@@ -1,8 +1,7 @@
 using InsuranceAI.Application.DTOs.InsurancePolicy;
 using InsuranceAI.Application.Interfaces;
-using InsuranceAI.Application.Interfaces;
 using InsuranceAI.Domain.Entities;
-
+using Microsoft.Extensions.Logging;
 namespace InsuranceAI.Application.Services;
 
 public class DocumentService : IDocumentService
@@ -10,15 +9,18 @@ public class DocumentService : IDocumentService
     private readonly IFileStorageService _fileStorageService;
     private readonly IPolicyRepository _policyRepository;
     private readonly IPdfTextExtractor _pdfTextExtractor;
+    private readonly ILogger<DocumentService> _logger;
 
     public DocumentService(
         IFileStorageService fileStorageService,
         IPolicyRepository policyRepository,
-        IPdfTextExtractor pdfTextExtractor)
+        IPdfTextExtractor pdfTextExtractor,
+        ILogger<DocumentService> logger)
     {
         _fileStorageService = fileStorageService;
         _policyRepository = policyRepository;
         _pdfTextExtractor = pdfTextExtractor;
+        _logger = logger;
     }
 
     
@@ -30,7 +32,8 @@ public class DocumentService : IDocumentService
         Guid userId,
         CancellationToken cancellationToken = default)
     {
-     
+        _logger.LogInformation("Starting PDF upload for user {UserId}.", userId);
+
         var extension = Path.GetExtension(fileName);
 
         if (!string.Equals(extension, ".pdf", StringComparison.OrdinalIgnoreCase))
@@ -95,6 +98,8 @@ public class DocumentService : IDocumentService
 
             await _policyRepository.CreateWithPagesAsync(policy, pages);
 
+            _logger.LogInformation("PDF {FileName} uploaded successfully for user {UserId}.", safeFileName, userId);
+
             return new InsurancePolicyDto
             {
                 Id = policy.Id,
@@ -105,9 +110,16 @@ public class DocumentService : IDocumentService
                 UserId = policy.UserId
             };
         }
-        catch
+        catch (Exception ex)
         {
+            _logger.LogError(
+                ex,
+                "Failed to process PDF {FileName} for user {UserId}.",
+                safeFileName,
+                userId);
+
             await _fileStorageService.DeleteAsync(filePath, cancellationToken);
+
             throw;
         }
     }

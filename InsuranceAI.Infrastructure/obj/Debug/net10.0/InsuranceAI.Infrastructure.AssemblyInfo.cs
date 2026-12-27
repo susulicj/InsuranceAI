@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InsuranceAI.Infrastructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+74fc5f91d92ee8eab0410fa1b730fbc5affc1910")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+16d13826d38ecf3a4b9d698d1de4fd847bb5f495")]
 [assembly: System.Reflection.AssemblyProductAttribute("InsuranceAI.Infrastructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InsuranceAI.Infrastructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

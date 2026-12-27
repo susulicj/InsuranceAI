@@ -3,4 +3,5 @@
   <Project Path="InsuranceAI.Application/InsuranceAI.Application.csproj" />
   <Project Path="InsuranceAI.Domain/InsuranceAI.Domain.csproj" />
   <Project Path="InsuranceAI.Infrastructure/InsuranceAI.Infrastructure.csproj" />
+  <Project Path="InsuranceAI.Tests/InsuranceAI.Tests.csproj" />
 </Solution>

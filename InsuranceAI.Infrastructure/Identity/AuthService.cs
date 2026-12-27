@@ -1,5 +1,6 @@
 
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 using InsuranceAI.Application.DTOs.Auth;
 using InsuranceAI.Application.Interfaces;
 using InsuranceAI.Domain.Entities;
@@ -10,13 +11,16 @@ public class AuthService : IAuthService
 {
     private readonly UserManager<User> _userManager;
     private readonly SignInManager<User> _signInManager;
+    private readonly ILogger<AuthService> _logger;
 
     public AuthService(
         UserManager<User> userManager,
-        SignInManager<User> signInManager)
+        SignInManager<User> signInManager,
+        ILogger<AuthService> logger)
     {
         _userManager = userManager;
         _signInManager = signInManager;
+        _logger = logger;
     }
 
     public async Task RegisterAsync(RegisterUserRequest request)
@@ -41,8 +45,16 @@ public class AuthService : IAuthService
                 result.Errors.Select(error => error.Description)
             );
 
+            _logger.LogWarning(
+                "User registration failed. Identity errors: {Errors}",
+                errors);
+
             throw new InvalidOperationException(errors);
         }
+
+        _logger.LogInformation(
+            "User registered successfully. UserId: {UserId}",
+            user.Id);
     }
 
     public async Task LoginAsync(LoginRequest request)
@@ -56,14 +68,23 @@ public class AuthService : IAuthService
 
         if (!result.Succeeded)
         {
+            _logger.LogWarning(
+                "Failed login attempt.");
+
             throw new UnauthorizedAccessException(
                 "Invalid email or password."
             );
         }
+
+        _logger.LogInformation(
+            "User logged in successfully.");
     }
 
     public async Task LogoutAsync()
     {
         await _signInManager.SignOutAsync();
+
+        _logger.LogInformation(
+            "User logged out successfully.");
     }
 }

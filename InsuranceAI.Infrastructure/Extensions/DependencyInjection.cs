@@ -68,6 +68,11 @@ public static class DependencyInjection
         services.AddScoped<IDocumentChunkingService, DocumentChunkingService>();
         services.AddHttpClient<IEmbeddingService, OllamaEmbeddingService>();        
         services.AddScoped<IDocumentEmbeddingService, DocumentEmbeddingService>();
+        services.AddScoped<ISimilarityService, CosineSimilarityService>();
+        services.AddScoped<IVectorSearchService, VectorSearchService>();
+        
+
+
         return services;
     }
 }

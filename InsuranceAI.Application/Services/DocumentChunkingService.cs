@@ -24,6 +24,8 @@ public class DocumentChunkingService : IDocumentChunkingService
 
         var pages = await _policyRepository.GetPagesByPolicyIdAsync(policyId);
 
+        await _policyRepository.DeleteChunksByPolicyIdAsync(policyId);
+
         var chunks = _chunkingService.CreateChunks(pages, policyId);
 
         if (chunks.Count == 0)

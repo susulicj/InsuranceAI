@@ -26,4 +26,6 @@ public interface IPolicyRepository
     Task<IEnumerable<DocumentChunk>> GetChunksByPolicyIdAsync(Guid policyId);
 
     Task UpdateChunksAsync(IEnumerable<DocumentChunk> chunks);
+
+    Task DeleteChunksByPolicyIdAsync(Guid policyId);
 }

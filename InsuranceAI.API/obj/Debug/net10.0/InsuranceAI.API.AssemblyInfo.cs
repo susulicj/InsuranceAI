@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InsuranceAI.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9653c3decc8308dda0bffa53de884c00e7447c0c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+80c5942a7e835e52283c7531e7b4f48a93aac127")]
 [assembly: System.Reflection.AssemblyProductAttribute("InsuranceAI.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InsuranceAI.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -17,7 +17,9 @@ public class PdfTextExtractor : IPdfTextExtractor
         {
             cancellationToken.ThrowIfCancellationRequested();
 
-            var text = page.Text;
+            var words = page.GetWords();
+
+            var text = string.Join(" ", words.Select(w => w.Text));
 
             pagesText.Add(text);
         }

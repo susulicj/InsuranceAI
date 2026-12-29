@@ -118,4 +118,14 @@ public class PolicyRepository : IPolicyRepository
         _context.DocumentChunks.UpdateRange(chunks);
         await _context.SaveChangesAsync();
     }
+    public async Task DeleteChunksByPolicyIdAsync(Guid policyId)
+    {
+        var chunks = await _context.DocumentChunks
+            .Where(c => c.InsurancePolicyId == policyId)
+            .ToListAsync();
+
+        _context.DocumentChunks.RemoveRange(chunks);
+
+        await _context.SaveChangesAsync();
+    }
 }

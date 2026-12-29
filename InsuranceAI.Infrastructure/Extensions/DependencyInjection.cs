@@ -1,19 +1,18 @@
-
-using InsuranceAI.Application.Interfaces;
-using InsuranceAI.Domain.Entities;
-using InsuranceAI.Infrastructure.Data;
-using InsuranceAI.Infrastructure.Identity;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Http;
 using InsuranceAI.Application.Interfaces;
 using InsuranceAI.Application.Services;
-using InsuranceAI.Infrastructure.Repositories;
-using Microsoft.Extensions.DependencyInjection;
-using InsuranceAI.Application.Interfaces;
-using InsuranceAI.Infrastructure.Storage;
-using InsuranceAI.Infrastructure.Pdf;
-using InsuranceAI.Application.Interfaces;
+using InsuranceAI.Domain.Entities;
 using InsuranceAI.Infrastructure.AI;
+using InsuranceAI.Infrastructure.Data;
+using InsuranceAI.Infrastructure.Identity;
+using InsuranceAI.Infrastructure.Pdf;
+using InsuranceAI.Infrastructure.Repositories;
+using InsuranceAI.Infrastructure.Storage;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.AI;
+using Microsoft.Extensions.DependencyInjection;
+using OllamaSharp;
+
 namespace InsuranceAI.Infrastructure.Extensions;
 
 public static class DependencyInjection
@@ -60,18 +59,23 @@ public static class DependencyInjection
 
         services.AddScoped<IAuthService, AuthService>();
         services.AddScoped<IPolicyRepository, PolicyRepository>();
-        services.AddScoped<IPolicyService, PolicyService>(); 
+        services.AddScoped<IPolicyService, PolicyService>();
         services.AddScoped<IFileStorageService, LocalFileStorageService>();
         services.AddScoped<IDocumentService, DocumentService>();
         services.AddScoped<IPdfTextExtractor, PdfTextExtractor>();
         services.AddScoped<IChunkingService, ChunkingService>();
         services.AddScoped<IDocumentChunkingService, DocumentChunkingService>();
-        services.AddHttpClient<IEmbeddingService, OllamaEmbeddingService>();        
+        services.AddHttpClient<IEmbeddingService, OllamaEmbeddingService>();
         services.AddScoped<IDocumentEmbeddingService, DocumentEmbeddingService>();
         services.AddScoped<ISimilarityService, CosineSimilarityService>();
         services.AddScoped<IVectorSearchService, VectorSearchService>();
-        
 
+        services.AddSingleton<IChatClient>(_ =>
+            new OllamaApiClient(
+                new Uri("http://localhost:11434"),
+                "llama3.2:3b"));
+
+        services.AddScoped<IAIService, OllamaAIService>();
 
         return services;
     }

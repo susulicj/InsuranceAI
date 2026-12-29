@@ -231,3 +231,7 @@ C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\UglyToad.PdfPig.Tokenization.dll
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\UglyToad.PdfPig.Tokens.dll
 C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\UglyToad.PdfPig.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\Microsoft.Extensions.AI.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\Microsoft.Extensions.AI.Abstractions.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\OllamaSharp.dll
+C:\Project\faks\inteligentni sistemi\InsuranceAI\InsuranceAI.API\bin\Debug\net10.0\System.Numerics.Tensors.dll

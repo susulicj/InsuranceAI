@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("InsuranceAI.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3a359e24ac3125d644937e140c063c7f4e219d0c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a195aff99527ce4320cd09b98314c40629817829")]
 [assembly: System.Reflection.AssemblyProductAttribute("InsuranceAI.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("InsuranceAI.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

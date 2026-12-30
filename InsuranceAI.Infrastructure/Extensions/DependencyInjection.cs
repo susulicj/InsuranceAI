@@ -76,7 +76,8 @@ public static class DependencyInjection
                 "llama3.2:3b"));
 
         services.AddScoped<IAIService, OllamaAIService>();
-
+        services.AddScoped<IRagService, RagService>();
+        
         return services;
     }
 }

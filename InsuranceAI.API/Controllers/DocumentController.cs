@@ -1,4 +1,3 @@
-
 using InsuranceAI.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -12,16 +11,12 @@ namespace InsuranceAI.API.Controllers;
 public class DocumentController : ControllerBase
 {
     private readonly IDocumentService _documentService;
-    private readonly IDocumentChunkingService _documentChunkingService;
 
-    private const long MaxFileSize = 10 * 1024 * 1024; // 10 MB
+    private const long MaxFileSize = 10 * 1024 * 1024;
 
-    public DocumentController(
-        IDocumentService documentService,
-        IDocumentChunkingService documentChunkingService)
+    public DocumentController(IDocumentService documentService)
     {
         _documentService = documentService;
-        _documentChunkingService = documentChunkingService;
     }
 
     [HttpPost("upload")]
@@ -49,9 +44,7 @@ public class DocumentController : ControllerBase
         var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
         if (!Guid.TryParse(userIdValue, out var userId))
-        {
             return Unauthorized();
-        }
 
         try
         {
@@ -71,34 +64,6 @@ public class DocumentController : ControllerBase
             return BadRequest(new
             {
                 message = ex.Message
-            });
-        }
-    }
-
-    [HttpPost("{policyId:guid}/chunks")]
-    public async Task<IActionResult> GenerateChunks(Guid policyId)
-    {
-        var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-        if (!Guid.TryParse(userIdValue, out var userId))
-            return Unauthorized();
-
-        try
-        {
-            await _documentChunkingService.GenerateChunksAsync(
-                policyId,
-                userId);
-
-            return Ok(new
-            {
-                message = "Document chunks generated successfully."
-            });
-        }
-        catch (KeyNotFoundException)
-        {
-            return NotFound(new
-            {
-                message = "Policy not found."
             });
         }
     }

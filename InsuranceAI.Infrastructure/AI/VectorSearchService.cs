@@ -1,4 +1,3 @@
-
 using System.Text.Json;
 using InsuranceAI.Application.DTOs.AI.VectorSearch;
 using InsuranceAI.Application.Interfaces;
@@ -61,17 +60,18 @@ public class VectorSearchService : IVectorSearchService
                 questionEmbedding,
                 chunkEmbedding);
 
-
-            var combinedScore = similarity;
+            var pageNumbers =
+                JsonSerializer.Deserialize<List<int>>(chunk.PageNumbers)
+                ?? new List<int>();
 
             results.Add(new VectorSearchResultDto
             {
                 ChunkId = chunk.Id,
                 Content = chunk.Content,
                 ChunkIndex = chunk.ChunkIndex,
-                PageNumber = chunk.PageNumber,
+                PageNumbers = pageNumbers,
                 SimilarityScore = similarity,
-                CombinedScore = combinedScore
+                CombinedScore = similarity
             });
         }
 
@@ -80,7 +80,4 @@ public class VectorSearchService : IVectorSearchService
             .Take(topK)
             .ToList();
     }
-
-
-
 }

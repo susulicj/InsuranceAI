@@ -3,15 +3,14 @@ using InsuranceAI.Application.Services;
 using InsuranceAI.Domain.Entities;
 using InsuranceAI.Infrastructure.AI;
 using InsuranceAI.Infrastructure.Data;
-using InsuranceAI.Infrastructure.Identity;
-using InsuranceAI.Infrastructure.Pdf;
 using InsuranceAI.Infrastructure.Repositories;
 using InsuranceAI.Infrastructure.Storage;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
+using InsuranceAI.Infrastructure.Identity;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.DependencyInjection;
-using OllamaSharp;
+using InsuranceAI.Infrastructure.Docling;
 
 namespace InsuranceAI.Infrastructure.Extensions;
 
@@ -62,22 +61,19 @@ public static class DependencyInjection
         services.AddScoped<IPolicyService, PolicyService>();
         services.AddScoped<IFileStorageService, LocalFileStorageService>();
         services.AddScoped<IDocumentService, DocumentService>();
-        services.AddScoped<IPdfTextExtractor, PdfTextExtractor>();
-        services.AddScoped<IChunkingService, ChunkingService>();
-        services.AddScoped<IDocumentChunkingService, DocumentChunkingService>();
         services.AddHttpClient<IEmbeddingService, OllamaEmbeddingService>();
         services.AddScoped<IDocumentEmbeddingService, DocumentEmbeddingService>();
         services.AddScoped<ISimilarityService, CosineSimilarityService>();
         services.AddScoped<IVectorSearchService, VectorSearchService>();
-
-        services.AddSingleton<IChatClient>(_ =>
-            new OllamaApiClient(
-                new Uri("http://localhost:11434"),
-                "llama3.2:3b"));
-
-        services.AddScoped<IAIService, OllamaAIService>();
+        services.AddHttpClient<IDocumentProcessor, DoclingDocumentProcessor>(client =>
+        {
+            client.BaseAddress = new Uri("http://127.0.0.1:8000");
+        });
+        services.AddHttpClient<IAIService, GeminiAIService>();
         services.AddScoped<IRagService, RagService>();
-        
+        services.AddScoped<IConversationRepository, ConversationRepository>();
+        services.AddScoped<IConversationService, ConversationService>();
+
         return services;
     }
 }

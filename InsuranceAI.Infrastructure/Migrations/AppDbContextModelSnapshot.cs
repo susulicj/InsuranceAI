@@ -54,6 +54,12 @@ namespace InsuranceAI.Infrastructure.Migrations
                     b.Property<int>("ChunkIndex")
                         .HasColumnType("int");
 
+                    b.Property<bool>("ContainsTable")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("ContainsText")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Content")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -61,11 +67,15 @@ namespace InsuranceAI.Infrastructure.Migrations
                     b.Property<string>("Embedding")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("Headings")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<Guid>("InsurancePolicyId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("PageNumber")
-                        .HasColumnType("int");
+                    b.Property<string>("PageNumbers")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -153,6 +163,33 @@ namespace InsuranceAI.Infrastructure.Migrations
                     b.HasIndex("ConversationId");
 
                     b.ToTable("Messages");
+                });
+
+            modelBuilder.Entity("InsuranceAI.Domain.Entities.MessageSource", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("DocumentChunkId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("MessageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("int");
+
+                    b.Property<double>("SimilarityScore")
+                        .HasColumnType("float");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DocumentChunkId");
+
+                    b.HasIndex("MessageId");
+
+                    b.ToTable("MessageSources");
                 });
 
             modelBuilder.Entity("InsuranceAI.Domain.Entities.User", b =>
@@ -418,6 +455,25 @@ namespace InsuranceAI.Infrastructure.Migrations
                     b.Navigation("Conversation");
                 });
 
+            modelBuilder.Entity("InsuranceAI.Domain.Entities.MessageSource", b =>
+                {
+                    b.HasOne("InsuranceAI.Domain.Entities.DocumentChunk", "DocumentChunk")
+                        .WithMany("MessageSources")
+                        .HasForeignKey("DocumentChunkId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("InsuranceAI.Domain.Entities.Message", "Message")
+                        .WithMany("Sources")
+                        .HasForeignKey("MessageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("DocumentChunk");
+
+                    b.Navigation("Message");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole<System.Guid>", null)
@@ -474,11 +530,21 @@ namespace InsuranceAI.Infrastructure.Migrations
                     b.Navigation("Messages");
                 });
 
+            modelBuilder.Entity("InsuranceAI.Domain.Entities.DocumentChunk", b =>
+                {
+                    b.Navigation("MessageSources");
+                });
+
             modelBuilder.Entity("InsuranceAI.Domain.Entities.InsurancePolicy", b =>
                 {
                     b.Navigation("DocumentChunks");
 
                     b.Navigation("Pages");
+                });
+
+            modelBuilder.Entity("InsuranceAI.Domain.Entities.Message", b =>
+                {
+                    b.Navigation("Sources");
                 });
 
             modelBuilder.Entity("InsuranceAI.Domain.Entities.User", b =>

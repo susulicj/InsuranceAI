@@ -8,7 +8,7 @@ public class VectorSearchResultDto
 
     public int ChunkIndex { get; set; }
 
-    public int PageNumber { get; set; }
+    public List<int> PageNumbers { get; set; } = new();
 
     public double SimilarityScore { get; set; }
 

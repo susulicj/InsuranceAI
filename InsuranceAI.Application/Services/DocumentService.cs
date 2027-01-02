@@ -1,30 +1,30 @@
+using System.Text.Json;
 using InsuranceAI.Application.DTOs.InsurancePolicy;
 using InsuranceAI.Application.Interfaces;
 using InsuranceAI.Domain.Entities;
 using Microsoft.Extensions.Logging;
+
 namespace InsuranceAI.Application.Services;
 
 public class DocumentService : IDocumentService
 {
     private readonly IFileStorageService _fileStorageService;
     private readonly IPolicyRepository _policyRepository;
-    private readonly IPdfTextExtractor _pdfTextExtractor;
+    private readonly IDocumentProcessor _documentProcessor;
     private readonly ILogger<DocumentService> _logger;
 
     public DocumentService(
         IFileStorageService fileStorageService,
         IPolicyRepository policyRepository,
-        IPdfTextExtractor pdfTextExtractor,
+        IDocumentProcessor documentProcessor,
         ILogger<DocumentService> logger)
     {
         _fileStorageService = fileStorageService;
         _policyRepository = policyRepository;
-        _pdfTextExtractor = pdfTextExtractor;
+        _documentProcessor = documentProcessor;
         _logger = logger;
     }
 
-    
-    
     public async Task<InsurancePolicyDto> UploadAsync(
         Stream fileStream,
         string fileName,
@@ -32,7 +32,8 @@ public class DocumentService : IDocumentService
         Guid userId,
         CancellationToken cancellationToken = default)
     {
-        _logger.LogInformation("Starting PDF upload for user {UserId}.", userId);
+        _logger.LogInformation(
+            "Starting PDF upload for user {UserId}.", userId);
 
         var extension = Path.GetExtension(fileName);
 
@@ -69,10 +70,9 @@ public class DocumentService : IDocumentService
 
         try
         {
-       
             fileStream.Position = 0;
 
-            var pagesText = await _pdfTextExtractor.ExtractTextByPagesAsync(
+            var processedDocument = await _documentProcessor.ProcessAsync(
                 fileStream,
                 cancellationToken);
 
@@ -86,19 +86,30 @@ public class DocumentService : IDocumentService
                 UploadedAt = DateTime.UtcNow
             };
 
-            var pages = pagesText
-                .Select((text, index) => new DocumentPage
+            var chunks = processedDocument.Chunks
+                .Select(chunk => new DocumentChunk
                 {
                     Id = Guid.NewGuid(),
                     InsurancePolicyId = policy.Id,
-                    PageNumber = index + 1,
-                    Text = text
+                    Content = chunk.Content,
+                    ChunkIndex = chunk.Index,
+                    PageNumbers = JsonSerializer.Serialize(chunk.PageNumbers),
+                    Headings = JsonSerializer.Serialize(chunk.Headings),
+                    ContainsTable = chunk.ContainsTable,
+                    ContainsText = chunk.ContainsText
                 })
                 .ToList();
 
-            await _policyRepository.CreateWithPagesAsync(policy, pages);
+            await _policyRepository.CreateAsync(policy);
 
-            _logger.LogInformation("PDF {FileName} uploaded successfully for user {UserId}.", safeFileName, userId);
+            if (chunks.Count > 0)
+                await _policyRepository.AddChunksAsync(chunks);
+
+            _logger.LogInformation(
+                "PDF {FileName} uploaded and processed successfully for user {UserId}. Generated {ChunkCount} chunks.",
+                safeFileName,
+                userId,
+                chunks.Count);
 
             return new InsurancePolicyDto
             {
@@ -123,6 +134,4 @@ public class DocumentService : IDocumentService
             throw;
         }
     }
-
-
 }

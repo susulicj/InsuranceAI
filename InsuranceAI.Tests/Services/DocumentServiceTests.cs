@@ -1,8 +1,10 @@
+
+using InsuranceAI.Application.DTOs.DocumentProcessing;
 using InsuranceAI.Application.Interfaces;
 using InsuranceAI.Application.Services;
 using InsuranceAI.Domain.Entities;
-using Moq;
 using Microsoft.Extensions.Logging;
+using Moq;
 
 namespace InsuranceAI.Tests.Services;
 
@@ -10,7 +12,7 @@ public class DocumentServiceTests
 {
     private readonly Mock<IFileStorageService> _fileStorageMock;
     private readonly Mock<IPolicyRepository> _policyRepositoryMock;
-    private readonly Mock<IPdfTextExtractor> _pdfTextExtractorMock;
+    private readonly Mock<IDocumentProcessor> _documentProcessorMock;
     private readonly Mock<ILogger<DocumentService>> _loggerMock;
     private readonly DocumentService _documentService;
 
@@ -18,23 +20,24 @@ public class DocumentServiceTests
     {
         _fileStorageMock = new Mock<IFileStorageService>();
         _policyRepositoryMock = new Mock<IPolicyRepository>();
-        _pdfTextExtractorMock = new Mock<IPdfTextExtractor>();
+        _documentProcessorMock = new Mock<IDocumentProcessor>();
         _loggerMock = new Mock<ILogger<DocumentService>>();
+
         _documentService = new DocumentService(
             _fileStorageMock.Object,
             _policyRepositoryMock.Object,
-            _pdfTextExtractorMock.Object,
+            _documentProcessorMock.Object,
             _loggerMock.Object);
     }
 
     [Fact]
-    public async Task UploadAsync_WithValidPdf_ShouldSavePolicyAndPages()
+    public async Task UploadAsync_WithValidPdf_ShouldSavePolicyAndChunks()
     {
         // Arrange
         var userId = Guid.NewGuid();
 
-        var pdfContent = System.Text.Encoding.ASCII.GetBytes("%PDF-test content");
-        using var stream = new MemoryStream(pdfContent);
+        using var stream = new MemoryStream(
+            System.Text.Encoding.ASCII.GetBytes("%PDF-test content"));
 
         _fileStorageMock
             .Setup(storage => storage.SaveAsync(
@@ -43,22 +46,36 @@ public class DocumentServiceTests
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync("uploads/test.pdf");
 
-        _pdfTextExtractorMock
-            .Setup(extractor => extractor.ExtractTextByPagesAsync(
+        _documentProcessorMock
+            .Setup(processor => processor.ProcessAsync(
                 It.IsAny<Stream>(),
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new List<string>
+            .ReturnsAsync(new ProcessedDocumentDto
             {
-                "Text from page 1",
-                "Text from page 2"
+                Chunks = new List<ProcessedDocumentChunkDto>
+                {
+                    new()
+                    {
+                        Index = 0,
+                        Content = "Text from page 1",
+                        PageNumbers = new List<int> { 1 },
+                        Headings = new List<string> { "Introduction" },
+                        ContainsText = true
+                    },
+                    new()
+                    {
+                        Index = 1,
+                        Content = "Text from page 2",
+                        PageNumbers = new List<int> { 2 },
+                        ContainsText = true
+                    }
+                }
             });
 
         _policyRepositoryMock
-            .Setup(repo => repo.CreateWithPagesAsync(
-                It.IsAny<InsurancePolicy>(),
-                It.IsAny<IEnumerable<DocumentPage>>()))
-            .ReturnsAsync((InsurancePolicy policy, IEnumerable<DocumentPage> pages) =>
-                policy);
+            .Setup(repo => repo.CreateAsync(
+                It.IsAny<InsurancePolicy>()))
+            .ReturnsAsync((InsurancePolicy policy) => policy);
 
         // Act
         var result = await _documentService.UploadAsync(
@@ -73,37 +90,29 @@ public class DocumentServiceTests
         Assert.Equal("uploads/test.pdf", result.FilePath);
         Assert.Equal(userId, result.UserId);
 
-        _fileStorageMock.Verify(
-            storage => storage.SaveAsync(
-                It.IsAny<Stream>(),
-                It.IsAny<string>(),
-                It.IsAny<CancellationToken>()),
+        _policyRepositoryMock.Verify(
+            repo => repo.CreateAsync(It.IsAny<InsurancePolicy>()),
             Times.Once);
 
         _policyRepositoryMock.Verify(
-            repo => repo.CreateWithPagesAsync(
-                It.IsAny<InsurancePolicy>(),
-                It.Is<IEnumerable<DocumentPage>>(
-                    pages => pages.Count() == 2)),
+            repo => repo.AddChunksAsync(
+                It.Is<IEnumerable<DocumentChunk>>(
+                    chunks => chunks.Count() == 2)),
             Times.Once);
     }
+
     [Fact]
     public async Task UploadAsync_WithInvalidExtension_ShouldThrowException()
     {
-        // Arrange
         var userId = Guid.NewGuid();
+
         using var stream = new MemoryStream(
             System.Text.Encoding.ASCII.GetBytes("Some text"));
 
-        // Act
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(
             () => _documentService.UploadAsync(
-                stream,
-                "document.txt",
-                "text/plain",
-                userId));
+                stream, "document.txt", "text/plain", userId));
 
-        // Assert
         Assert.Equal("Only PDF files are allowed.", exception.Message);
 
         _fileStorageMock.Verify(
@@ -113,43 +122,34 @@ public class DocumentServiceTests
                 It.IsAny<CancellationToken>()),
             Times.Never);
     }
+
     [Fact]
     public async Task UploadAsync_WithInvalidContentType_ShouldThrowException()
     {
-        // Arrange
         var userId = Guid.NewGuid();
+
         using var stream = new MemoryStream(
             System.Text.Encoding.ASCII.GetBytes("%PDF-test"));
 
-        // Act
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(
             () => _documentService.UploadAsync(
-                stream,
-                "document.pdf",
-                "text/plain",
-                userId));
+                stream, "document.pdf", "text/plain", userId));
 
-        // Assert
         Assert.Equal("Invalid file content type.", exception.Message);
     }
+
     [Fact]
     public async Task UploadAsync_WithInvalidPdfSignature_ShouldThrowException()
     {
-        // Arrange
         var userId = Guid.NewGuid();
 
         using var stream = new MemoryStream(
             System.Text.Encoding.ASCII.GetBytes("NOT-A-PDF"));
 
-        // Act
         var exception = await Assert.ThrowsAsync<InvalidOperationException>(
             () => _documentService.UploadAsync(
-                stream,
-                "document.pdf",
-                "application/pdf",
-                userId));
+                stream, "document.pdf", "application/pdf", userId));
 
-        // Assert
         Assert.Equal(
             "The uploaded file is not a valid PDF.",
             exception.Message);
@@ -161,10 +161,10 @@ public class DocumentServiceTests
                 It.IsAny<CancellationToken>()),
             Times.Never);
     }
+
     [Fact]
-    public async Task UploadAsync_WhenTextExtractionFails_ShouldDeleteSavedFile()
+    public async Task UploadAsync_WhenDocumentProcessingFails_ShouldDeleteSavedFile()
     {
-        // Arrange
         var userId = Guid.NewGuid();
 
         using var stream = new MemoryStream(
@@ -177,21 +177,16 @@ public class DocumentServiceTests
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync("uploads/test.pdf");
 
-        _pdfTextExtractorMock
-            .Setup(extractor => extractor.ExtractTextByPagesAsync(
+        _documentProcessorMock
+            .Setup(processor => processor.ProcessAsync(
                 It.IsAny<Stream>(),
                 It.IsAny<CancellationToken>()))
-            .ThrowsAsync(new InvalidOperationException("PDF extraction failed."));
+            .ThrowsAsync(new InvalidOperationException("PDF processing failed."));
 
-        // Act
         await Assert.ThrowsAsync<InvalidOperationException>(
             () => _documentService.UploadAsync(
-                stream,
-                "test.pdf",
-                "application/pdf",
-                userId));
+                stream, "test.pdf", "application/pdf", userId));
 
-        // Assert
         _fileStorageMock.Verify(
             storage => storage.DeleteAsync(
                 "uploads/test.pdf",
@@ -199,15 +194,13 @@ public class DocumentServiceTests
             Times.Once);
 
         _policyRepositoryMock.Verify(
-            repo => repo.CreateWithPagesAsync(
-                It.IsAny<InsurancePolicy>(),
-                It.IsAny<IEnumerable<DocumentPage>>()),
+            repo => repo.CreateAsync(It.IsAny<InsurancePolicy>()),
             Times.Never);
     }
+
     [Fact]
     public async Task UploadAsync_WhenDatabaseSaveFails_ShouldDeleteSavedFile()
     {
-        // Arrange
         var userId = Guid.NewGuid();
 
         using var stream = new MemoryStream(
@@ -220,27 +213,33 @@ public class DocumentServiceTests
                 It.IsAny<CancellationToken>()))
             .ReturnsAsync("uploads/test.pdf");
 
-        _pdfTextExtractorMock
-            .Setup(extractor => extractor.ExtractTextByPagesAsync(
+        _documentProcessorMock
+            .Setup(processor => processor.ProcessAsync(
                 It.IsAny<Stream>(),
                 It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new List<string> { "Extracted text" });
+            .ReturnsAsync(new ProcessedDocumentDto
+            {
+                Chunks = new List<ProcessedDocumentChunkDto>
+                {
+                    new()
+                    {
+                        Index = 0,
+                        Content = "Extracted text",
+                        PageNumbers = new List<int> { 1 },
+                        ContainsText = true
+                    }
+                }
+            });
 
         _policyRepositoryMock
-            .Setup(repo => repo.CreateWithPagesAsync(
-                It.IsAny<InsurancePolicy>(),
-                It.IsAny<IEnumerable<DocumentPage>>()))
+            .Setup(repo => repo.CreateAsync(
+                It.IsAny<InsurancePolicy>()))
             .ThrowsAsync(new Exception("Database error."));
 
-        // Act
         await Assert.ThrowsAsync<Exception>(
             () => _documentService.UploadAsync(
-                stream,
-                "test.pdf",
-                "application/pdf",
-                userId));
+                stream, "test.pdf", "application/pdf", userId));
 
-        // Assert
         _fileStorageMock.Verify(
             storage => storage.DeleteAsync(
                 "uploads/test.pdf",

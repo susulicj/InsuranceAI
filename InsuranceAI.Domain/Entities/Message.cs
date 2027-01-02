@@ -13,4 +13,6 @@ public class Message
     public Guid ConversationId { get; set; }
 
     public Conversation Conversation { get; set; } = null!;
+
+    public ICollection<MessageSource> Sources { get; set; } = new List<MessageSource>();
 }
